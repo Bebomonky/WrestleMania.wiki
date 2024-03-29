@@ -110,6 +110,7 @@ Congratulations! you've added your first Wrestler!
 
 Now when going to select a Wrestler, there should be a new `View Page` option
 
+![Cortex_Command_pH3F2NB1su](https://github.com/Bebomonky/WrestleMania/assets/64169768/c6d34b26-702a-44b6-82e3-23e09cefb07a)
 
 # Maps
 W.I.P
