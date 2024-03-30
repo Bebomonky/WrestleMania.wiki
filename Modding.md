@@ -281,6 +281,70 @@ self.Act:AddLevel("MySceneName", "Display Name", "MyMap Preview", "Wrestling.rte
 )
 ```
 
+5. Now that your map is added. We aren't done yet! Go back to your map folder
+
+- Open up MyMap.lua
+
+- Paste this template
+
+```
+local myMap = {}
+
+function myMap:Create()
+	local members = {}
+	setmetatable(members, self)
+	self.__index = self
+
+	print("MAP DATA CREATED!")
+	return members
+end
+
+function myMap:StartScript(activity)
+	print("START SCRIPT!")
+	self.Activity = activity --Recommended
+end
+
+function myMap:InitSetup()
+	print("INIT SETUP!")
+end
+
+function myMap:ActiveGame()
+	print("ACTIVE GAME!")
+end
+
+function myMap:UpdateScript()
+	print("UPDATE SCRIPT!")
+end
+
+function myMap:EndScript()
+	print("END SCRIPT!")
+end
+
+function myMap:UpdateEndScript()
+	print("UPDATE END SCRIPT!")
+end
+
+--This runs one time when there is a draw
+function myMap:Draw()
+	print("DRAW!")
+end
+
+--This runs one time when there is a victory
+function myMap:Victory()
+	print("VICTORY!")
+end
+
+return myMap:Create() --Make sure to have this at the end!
+```
+
+- This template is for you to modify, look at how other maps are setup
+
+- The main functions you need in a StartScript is...
+
+- SetSpawn(postion, dist), SpawnSpectator (OPTIONAL), SetCrate (OPTIONAL), 
+
+- SetSpawn is the location your actors will spawn in, the 2nd argument is the distance between the actors (when not using random spawns)
+
 Congratulations! you've added your first Map!
 
 Now when going to select a Map, there should be a new `View Page` option
