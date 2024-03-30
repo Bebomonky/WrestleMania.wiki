@@ -351,5 +351,50 @@ Now when going to select a Map, there should be a new `View Page` option
 
 ![Cortex_Command_lUSYXOOB0g](https://github.com/Bebomonky/WrestleMania/assets/64169768/5f923e1d-77f3-4712-9f75-48cf7c5bb34c)
 
+# Extra Map Information
+- Possibly useful stuff for your map script
+```
+All these functions will run one time
+CreateActivity Functions
+myMap:StartScript() (Recommended to initialize stuff here)
+myMap:EndScript() Once the game has ended
+myMap:Draw() What to do when someone wins
+myMap:Victory() What to do when it's a draw
+
+All these functions will run more than one time
+UpdateActivity Functions
+myMap:InitSetup() This constantly runs during setup (Refer to self.StartTimeDelay in Gameplay.lua to know how long!)
+myMap:ActiveGame() This updates before the gamemode is currently being updated
+myMap:UpdateScript() This updates after the gamemode is currently being updated
+myMap:UpdateEndScript() This runs constantly when the game has ended
+
+Scene Info
+self.Activity.CenterScene = returns Number
+self.Activity.GamemodeType returns String
+Base Gamemodes: FFA, LTS
+
+Wrestler Info
+self.Activity.TotalHealth = returns Number
+self.Activity.TotalWrestlers = returns Number
+self.Activity.IsDead[player] = returns Bool
+self.Activity.WaitTimer[player] = returns Timer()
+self.Activity.RespawnTimer[player] = returns Timer()
+self.Activity.GameChar[player] = returns AHuman()
+self.Activity.SelectedFighter[player] = returns String
+self.Activity.Spawns[player] = returns Vector()
+
+Groups
+Wrestle Mania - Spectator (NPC only)
+Wrestle Mania - Wrestler (Player)
+Wrestle Mania - Camera (Dead Player)
+Wrestle Mania - Icon (PLayer Icon)
+Wrestle Mania - Container (Box)
+
+NPC Spectator Info (Only when there are Spectators)
+self.Activity.TotalSpectators = Number
+
+Sounds
+self.Activity.SFXTracks[num] (Refer to Misc.lua for the SoundsList)
+```
 # Items
 W.I.P
