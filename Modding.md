@@ -113,6 +113,179 @@ Now when going to select a Wrestler, there should be a new `View Page` option
 ![Cortex_Command_pH3F2NB1su](https://github.com/Bebomonky/WrestleMania/assets/64169768/c6d34b26-702a-44b6-82e3-23e09cefb07a)
 
 # Maps
-W.I.P
+
+`This will not show you how to make a proper map`
+
+1. Lets start setting up the information of your map
+
+- Head to this folder `Scenes/`
+
+- You should see two folders [`Backgrounds`] [`Maps`]
+
+- Lets start with the folder `Backgrounds`
+
+- You will see different background sizes, currently there are only 2 supported sizes (majorly due to splitscreen, but custom sizes could work), Since they are completely pink. you can decorate your map however you like
+
+- `640X480` is the size the Stadium and Volcano uses, `959X480` is for longer maps
+
+- Once you have chosen the size of your map
+
+- Head to the `Maps` folder, create a folder of your map (We will use the name `MyMap` as an example)
+
+- Inside your map, create a ini and lua version of your map [`MyMap.ini`] [`MyMap.lua`]
+
+2. Lets now enter the ini of your map
+
+- I will explain in the order the file is written
+
+
+- First we start with the background
+```
+AddBackgroundLayer = SLBackground
+	PresetName = Background MyMap
+	DrawTransparent = 0
+	WrapX = 0
+	WrapY = 0
+	ScrollRatio = Vector
+		X = 640
+		Y = 480
+	BitmapFile = ContentFile
+		FilePath = Wrestling.rte/Scenes/Maps/MyMap/Background_MyMap.png
+```
+
+- Usually the background is the same size as ones in the `Backgrounds` folder
+- For `959X480` scenes. It is recommended to have your background this size `1920 x 480` (Not to be confused with the files in the ACTUAL Backgrounds folder, see default maps for reference)
+
+- Then there is the TerrainObject
+
+- Use palette.bmp to pick the colors for your `FGColorFile` and `BGColorFile` sprite
+
+- Use palettemat.bmp to pick the colors for your `MaterialFile` sprite
+- Refer to Data/Base.rte/Material.ini on what type of material you should use
+```
+AddTerrainObject = TerrainObject
+	PresetName = Wrestling MyMap TerrainObject
+	AddToGroup = Wrestle Mania - TerrainObject //(Does nothing, subject to change)
+	GoldValue = 0
+	FGColorFile = ContentFile
+		FilePath = Wrestling.rte/Scenes/Maps/MyMap/MatFG.png
+	MaterialFile = ContentFile
+		FilePath = Wrestling.rte/Scenes/Maps/MyMap/MatMAT.png
+	BGColorFile = ContentFile
+		FilePath = Wrestling.rte/Scenes/Maps/MyMap/MatBG.png
+```
+- This is your scenes Terrain which uses the background size you decided to choose!  (Refer to `Backgrounds` folder)
+```
+Terrain = SLTerrain
+	PresetName = MyMap Terrain
+	BitmapFile = ContentFile
+		FilePath = Wrestling.rte/Scenes/Backgrounds/640X480.png
+	WrapX = 0
+	WrapY = 0
+	BackgroundTexture = ContentFile
+		FilePath = Wrestling.rte/Scenes/Backgrounds/640X480.png
+```
+
+- This is your preview on what your map will look like in-game
+- The size of your preview is to be `110 x 52` to be previewed correctly when choosing a map!
+```
+AddEffect = MOSRotating
+	CopyOf = WM MOSRotating Base
+	PresetName = MyMap Preview
+	AddToGroup = Wrestle Mania - Preview //(Does nothing, subject to change)
+	SpriteFile = ContentFile
+		FilePath = Wrestling.rte/Scenes/Maps/MyMap/Preview.png
+	FrameCount = 1
+```
+
+- Then when you are done with everything above. Combine it all together!
+```
+AddScene = Scene
+	PresetName = MyMap
+	LocationOnPlanet = Vector
+		X = 20
+		Y = 270
+	MetagamePlayable = 0
+	Terrain = SLTerrain
+		CopyOf = MyMap Terrain
+	PlaceSceneObject = TerrainObject
+		CopyOf = Wrestling MyMap TerrainObject
+		Position = Vector
+			X = 320.6
+			Y = 240
+		Team = 0
+		PlacedByPlayer = 0
+	AddBackgroundLayer = SLBackground
+		CopyOf = Background MyMap
+	GlobalAcceleration = Vector
+		X = 0
+		Y = 20
+```
+
+- Be sure to change the FilePaths and names to fit to your map!
+
+3. Including your map into the game
+
+- Go back to the main Directory where you see all the folders
+- In the Scenes.ini file include your map!
+
+```
+IncludeFile = Wrestling.rte/Scenes/Maps/MyMap/MyMap.ini
+```
+
+- Congratulations on adding your map! That is the ini portion done!
+
+4. Time for the lua part, unlike adding a Wrestler, it requires a bit of infromation to work!
+
+- Head on over to this folder... `Scripts/Modules/Game/Categorys.lua`
+
+- When you have the file `Categorys.lua` opened look for this function called `Load_DLC_Categorys`
+
+```
+function category:Load_DLC_Categorys(menu)
+
+	--ONLY COPY THIS!
+	menu:NewLevelCategory()
+end
+```
+
+- Now you can add your map into that category like this!
+
+`YOU CAN ONLY HAVE 6 MAPS PER CATEGORY`
+
+```
+menu:NewLevelCategory(
+self.Act:AddLevel("MySceneName", "Display Name", "MyMap Preview", "Wrestling.rte/Scenes/Maps/MyMap/Music/Speed_It_Up.ogg", "MyMap/MyMap.lua") --Last one cannot have a comma ","
+)
+```
+
+- Be sure to replace the information with your map!
+
+- The `"Display Name"` will be the name to display ontop of your preview when selecting a map! (Not to be confused with `SceneName`)
+
+- If you do not give a song, it'll just use a default soundtrack from CC
+
+- A script is required for your map!
+
+- Just make sure not to have a comma for the last one! (your first map in your category is technically your last)
+
+EX:
+```
+self.Act:AddLevel("MySceneName", "Display Name", "MyMap Preview", "Wrestling.rte/Scenes/Maps/MyMap/Music/Speed_It_Up.ogg", "MyMap/MyMap.lua"),
+self.Act:AddLevel("MySceneName", "Display Name", "MyMap Preview", "Wrestling.rte/Scenes/Maps/MyMap/Music/Speed_It_Up.ogg", "MyMap/MyMap.lua") -- GOOD
+
+
+--DON'T DO
+self.Act:AddLevel("MySceneName", "Display Name", "MyMap Preview", "Wrestling.rte/Scenes/Maps/MyMap/Music/Speed_It_Up.ogg", "MyMap/MyMap.lua"),
+self.Act:AddLevel("MySceneName", "Display Name", "MyMap Preview", "Wrestling.rte/Scenes/Maps/MyMap/Music/Speed_It_Up.ogg", "MyMap/MyMap.lua"), -- BAD
+)
+```
+
+Congratulations! you've added your first Map!
+
+Now when going to select a Map, there should be a new `View Page` option
+
+![Cortex_Command_lUSYXOOB0g](https://github.com/Bebomonky/WrestleMania/assets/64169768/5f923e1d-77f3-4712-9f75-48cf7c5bb34c)
+
 # Items
 W.I.P
